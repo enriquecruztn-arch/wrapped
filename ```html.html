@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170b20">
+<title>Our Love Wrapped 2026 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #170b20;
+    color: white;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: #d63384;
+    filter: blur(180px);
+    opacity: .25;
+    top: -150px;
+    left: -150px;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: #7928ca;
+    filter: blur(180px);
+    opacity: .2;
+    bottom: -150px;
+    right: -150px;
+    z-index: -1;
+}
+
+.pantalla {
+    min-height: 100vh;
+    display: none;
+    padding: 35px 20px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    animation: aparecer .8s ease;
+}
+
+.pantalla.activa {
+    display: flex;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.etiqueta {
+    color: #ff83bd;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+}
+
+h1 {
+    font-size: clamp(42px, 10vw, 80px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: clamp(32px, 7vw, 55px);
+    margin-bottom: 20px;
+}
+
+h1 span, h2 span {
+    color: #ff83bd;
+}
+
+p {
+    color: #e4d5e8;
+    max-width: 550px;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.corazon {
+    font-size: 85px;
+    margin-bottom: 25px;
+    animation: latir 1.5s infinite;
+}
+
+@keyframes latir {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+.boton {
+    border: none;
+    padding: 15px 35px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ff65a3, #b83bff);
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 35px;
+    transition: .3s;
+    box-shadow: 0 8px 30px #d6338450;
+}
+
+.boton:hover {
+    transform: scale(1.07);
+}
+
+.tarjeta {
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 25px;
+    background: #ffffff0d;
+    border: 1px solid #ffffff20;
+    border-radius: 25px;
+    backdrop-filter: blur(15px);
+    margin: 15px 0;
+}
+
+.numero {
+    font-size: clamp(65px, 15vw, 100px);
+    font-weight: 800;
+    color: #ff83bd;
+    line-height: 1.2;
+}
+
+.subtitulo {
+    color: #ff9ac9;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 500px;
+    margin-top: 25px;
+}
+
+.stat {
+    padding: 22px 10px;
+    background: #ffffff0d;
+    border: 1px solid #ffffff15;
+    border-radius: 18px;
+}
+
+.stat strong {
+    display: block;
+    color: #ff83bd;
+    font-size: 30px;
+}
+
+.stat small {
+    color: #d8c8df;
+    font-size: 11px;
+}
+
+.barra {
+    width: 100%;
+    max-width: 350px;
+    height: 12px;
+    background: #ffffff20;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.progreso {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #ff65a3, #bd57ff);
+    border-radius: 20px;
+}
+
+.mes {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-align: left;
+    margin: 18px 0;
+}
+
+.mes-icono {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ff65a330;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.mes strong {
+    color: #ff9ac9;
+}
+
+.mes small {
+    color: #d8c8df;
+}
+
+.carta {
+    text-align: left;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.carta strong {
+    color: #ff83bd;
+}
+
+.final {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    color: #ff83bd;
+    margin: 20px 0;
+}
+
+.contador-pagina {
+    position: fixed;
+    bottom: 15px;
+    color: #ffffff70;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.estrellas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.estrella {
+    position: absolute;
+    color: #ff83bd;
+    animation: flotar 6s infinite ease-in-out;
+    opacity: .5;
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-35px); }
+}
+
+@media(max-width: 450px) {
+    .tarjeta {
+        padding: 25px 18px;
+    }
+
+    .pantalla {
+        padding: 30px 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="estrellas" id="estrellas"></div>
+
+<!-- PORTADA -->
+<section class="pantalla activa">
+    <div class="corazon">💗</div>
+    <div class="etiqueta">EDICIÓN ESPECIAL · 2026</div>
+    <h1>OUR LOVE<br><span>WRAPPED</span></h1>
+    <p>Una historia, dos corazones y muchísimos recuerdos. Este es nuestro resumen de amor.</p>
+    <p style="margin-top:25px;color:#ff9ac9;">15 JUNIO 2026 — 20 DICIEMBRE 2026</p>
+    <button type="button" class="boton" onclick="siguiente()">DESCUBRIR NUESTRO WRAPPED ✨</button>
+</section>
+
+<!-- DIAS -->
+<section class="pantalla">
+    <div class="etiqueta">01 · NUESTRO COMIENZO</div>
+    <h2>Todo comenzó<br><span>un 15 de junio...</span></h2>
+    <div class="tarjeta">
+        <div class="numero" id="dias">188</div>
+        <p>DÍAS DE NUESTRA HISTORIA 💕</p>
+    </div>
+    <p>Desde ese día comenzó una historia que se convirtió en una de mis partes favoritas de la vida.</p>
+    <button type="button" class="boton" onclick="siguiente()">CONTINUAR 💗</button>
+</section>
+
+<!-- ESTADISTICAS -->
+<section class="pantalla">
+    <div class="etiqueta">02 · NUESTROS NÚMEROS</div>
+    <h2>Las cifras de<br><span>nuestro amor</span></h2>
+    <div class="estadisticas">
+        <div class="stat">
+            <strong>6</strong>
+            <small>MESES JUNTOS*</small>
+        </div>
+        <div class="stat">
+            <strong>∞</strong>
+            <small>RAZONES PARA AMARTE</small>
+        </div>
+        <div class="stat">
+            <strong>1</strong>
+            <small>PERSONA FAVORITA</small>
+        </div>
+        <div class="stat">
+            <strong>100%</strong>
+            <small>AMOR POR TI</small>
+        </div>
+    </div>
+    <p style="margin-top:20px;font-size:11px;">*Seis meses se cumplen el 15 de diciembre de 2026.</p>
+    <button type="button" class="boton" onclick="siguiente()">SIGUIENTE 💞</button>
+</section>
+
+<!-- MESES -->
+<section class="pantalla">
+    <div class="etiqueta">03 · NUESTRA HISTORIA</div>
+    <h2>Un recorrido<br><span>por nosotros</span></h2>
+
+    <div class="tarjeta">
+        <div class="mes">
+            <div class="mes-icono">🌷</div>
+            <div><strong>Junio</strong><br><small>El comienzo de nuestra historia.</small></div>
+        </div>
+        <div class="mes">
+            <div class="mes-icono">☀️</div>
+            <div><strong>Julio</strong><br><small>Un mes más descubriendo nuestro amor.</small></div>
+        </div>
+        <div class="mes">
+            <div class="mes-icono">🌻</div>
+            <div><strong>Agosto</strong><br><small>Más momentos para recordar.</small></div>
+        </div>
+        <div class="mes">
+            <div class="mes-icono">🍂</div>
+            <div><strong>Septiembre</strong><br><small>Seguimos escribiendo nuestra historia.</small></div>
+        </div>
+        <div class="mes">
+            <div class="mes-icono">🎃</div>
+            <div><strong>Octubre</strong><br><small>Más capítulos de nosotros.</small></div>
+        </div>
+        <div class="mes">
+            <div class="mes-icono">💗</div>
+            <div><strong>Noviembre y diciembre</strong><br><small>Seis meses de una historia especial.</small></div>
+        </div>
+    </div>
+    <button type="button" class="boton" onclick="siguiente()">CONTINUAR ✨</button>
+</section>
+
+<!-- PREMIOS -->
+<section class="pantalla">
+    <div class="etiqueta">04 · LOS PREMIOS DEL AÑO</div>
+    <h2>Y los premios son...</h2>
+
+    <div class="tarjeta">
+        <div style="font-size:45px;">🏆</div>
+        <h3 style="color:#ff83bd;">Persona favorita</h3>
+        <p>Para ti, por ser esa persona que hace especiales mis días.</p>
+    </div>
+
+    <div class="tarjeta">
+        <div style="font-size:45px;">💝</div>
+        <h3 style="color:#ff83bd;">Mejor sonrisa</h3>
+        <p>La tuya, porque tiene una forma especial de alegrarme.</p>
+    </div>
+
+    <div class="tarjeta">
+        <div style="font-size:45px;">🌎</div>
+        <h3 style="color:#ff83bd;">Mi lugar favorito</h3>
+        <p>Donde estés tú, ahí quiero estar.</p>
+    </div>
+
+    <button type="button" class="boton" onclick="siguiente()">SIGUIENTE 💗</button>
+</section>
+
+<!-- CANCION -->
+<section class="pantalla">
+    <div class="etiqueta">05 · NUESTRA CANCIÓN</div>
+    <div style="font-size:75px;">🎧</div>
+    <h2>La banda sonora<br><span>de nosotros</span></h2>
+    <div class="tarjeta">
+        <div style="font-size:45px;">🎵</div>
+        <h3 style="color:#ff83bd;">Nuestra canción especial</h3>
+        <p style="margin:12px 0 18px;color:#fff;font-size:18px;font-weight:700;">COSAS QUE NO TE DIJE</p>
+        <p>Saiko</p>
+        <audio id="cancionEspecial" controls preload="metadata" style="width:100%;margin-top:18px;">
+            <source src="COSAS QUE NO TE DIJE - Saiko.mp3" type="audio/mpeg">
+            El archivo de audio no está disponible en este momento.
+        </audio>
+    </div>
+    <button type="button" class="boton" onclick="siguiente()">CONTINUAR 🎶</button>
+</section>
+
+<!-- PORCENTAJE -->
+<section class="pantalla">
+    <div class="etiqueta">06 · RESULTADOS FINALES</div>
+    <h2>¿Cuánto te amo?</h2>
+    <div class="corazon">❤️</div>
+    <div class="numero">100%</div>
+    <div class="barra"><div class="progreso"></div></div>
+    <p>Y si existiera un porcentaje más grande, también sería para ti.</p>
+    <button type="button" class="boton" onclick="siguiente()">UNA ÚLTIMA COSA 💌</button>
+</section>
+
+<!-- CARTA -->
+<section class="pantalla">
+    <div class="etiqueta">07 · UNA CARTA PARA TI</div>
+    <h2>Mi niña <span>hermosa</span> 💗</h2>
+
+    <div class="tarjeta carta">
+        Quiero que sepas que estos meses contigo han significado mucho para mí.
+
+        <br><br>
+
+        Desde aquel <strong>15 de junio de 2026</strong>, comenzamos a escribir una historia que nunca imaginé que se volvería tan especial.
+
+        <br><br>
+
+        Gracias por cada sonrisa, cada conversación, cada momento y cada recuerdo que hemos construido.
+
+        <br><br>
+
+        No sé qué nos tenga preparado el futuro, pero sí sé que quiero seguir creando recuerdos contigo, aprender de nuestros errores y demostrarte con hechos lo importante que eres para mí.
+
+        <br><br>
+
+        No quiero que nuestra historia sea perfecta. Quiero que sea nuestra, que tenga amor, paciencia, respeto y muchas ganas de seguir eligiéndonos.
+
+        <br><br>
+
+        <strong>Te quiero muchísimo, mi amor. Gracias por ser parte de mi 2026. ❤️</strong>
+    </div>
+
+    <button type="button" class="boton" onclick="siguiente()">VER EL FINAL 💕</button>
+</section>
+
+<!-- FINAL -->
+<section class="pantalla">
+    <div class="corazon">💗</div>
+    <div class="etiqueta">FIN DEL WRAPPED 2026</div>
+    <h1>YOU ARE MY<br><span>FAVORITE PERSON</span></h1>
+    <p>Mi parte favorita de este año no fue un lugar, una fecha o un momento...</p>
+    <p style="color:#ff83bd;font-size:21px;font-weight:700;margin-top:15px;">Fuiste tú. 🥹</p>
+    <div class="final">15.06.2026 ♡ ∞</div>
+    <p>Y ojalá este sea solamente el primer capítulo de muchísimos más.</p>
+    <button type="button" class="boton" onclick="reiniciar()">VOLVER A VER NUESTRO WRAPPED 💗</button>
+</section>
+
+<div class="contador-pagina" id="pagina">01 / 09</div>
+
+<script>
+const pantallas = document.querySelectorAll('.pantalla');
+let actual = 0;
+
+function siguiente() {
+    if (actual === 5) {
+        pausarCancion();
+    }
+
+    pantallas[actual].classList.remove('activa');
+    actual++;
+
+    if (actual >= pantallas.length) {
+        actual = pantallas.length - 1;
+    }
+
+    pantallas[actual].classList.add('activa');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    actualizarPagina();
+
+    if (actual === 5) {
+        reproducirCancion();
+    }
+}
+
+function reiniciar() {
+    pausarCancion();
+
+    pantallas[actual].classList.remove('activa');
+    actual = 0;
+    pantallas[actual].classList.add('activa');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    actualizarPagina();
+}
+
+function pausarCancion() {
+    const cancion = document.getElementById('cancionEspecial');
+    if (!cancion) return;
+    cancion.pause();
+}
+
+function reproducirCancion() {
+    const cancion = document.getElementById('cancionEspecial');
+    cancion.play().catch(() => {});
+}
+
+function actualizarPagina() {
+    document.getElementById('pagina').textContent =
+        String(actual + 1).padStart(2, '0') + ' / ' +
+        String(pantallas.length).padStart(2, '0');
+}
+
+const inicio = new Date(2026, 5, 15);
+const fin = new Date(2026, 11, 20);
+const hoy = new Date();
+const fechaActual = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+const fechaContada = fechaActual < inicio ? inicio : (fechaActual > fin ? fin : fechaActual);
+const diferencia = Math.max(0, Math.floor(
+    (fechaContada - inicio) / 86400000
+));
+
+document.getElementById('dias').textContent = diferencia;
+
+const estrellas = document.getElementById('estrellas');
+
+for (let i = 0; i < 35; i++) {
+    const estrella = document.createElement('div');
+    estrella.className = 'estrella';
+    estrella.textContent = Math.random() > .5 ? '✦' : '♡';
+    estrella.style.left = Math.random() * 100 + '%';
+    estrella.style.top = Math.random() * 100 + '%';
+    estrella.style.animationDelay = Math.random() * 5 + 's';
+    estrella.style.fontSize = (10 + Math.random() * 15) + 'px';
+    estrellas.appendChild(estrella);
+}
+</script>
+
+</body>
+</html>
